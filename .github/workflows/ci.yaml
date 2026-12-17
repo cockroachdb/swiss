@@ -109,12 +109,10 @@ jobs:
     steps:
       - uses: actions/checkout@v2
 
-      - name: Install qemu
-        shell: bash
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y qemu-user-static
-          qemu-s390x-static --version
+      - name: Set up qemu
+        uses: docker/setup-qemu-action@v3
+        with:
+          platforms: s390x
 
       - name: ubuntu-core:s390x-focal
         shell: bash
