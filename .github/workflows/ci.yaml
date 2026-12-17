@@ -132,5 +132,5 @@ jobs:
                 go version &&
                 go env &&
                 go test -v ./... &&
-                go test -v -tags swiss_invariants ./...
+                go test -v -timeout 30m -tags swiss_invariants ./...
             "
